@@ -12,7 +12,7 @@ interface LikeButtonProps {
 }
 
 export function LikeButton({ slug, initialLikes }: LikeButtonProps) {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, token, logout } = useAuth();
   const router = useRouter();
 
   const [likes, setLikes] = useState(initialLikes);
@@ -39,7 +39,20 @@ export function LikeButton({ slug, initialLikes }: LikeButtonProps) {
     setLoading(true);
 
     try {
-      const res = await fetch(`/api/games/${slug}/like`, { method: 'POST' });
+      const headers: Record<string, string> = {};
+      if (token) headers['x-session-token'] = token;
+
+      const res = await fetch(`/api/games/${slug}/like`, { method: 'POST', headers });
+      if (res.status === 401) {
+        setLikes((prev) => Math.max(0, prev - 1));
+        setHasLiked(false);
+        logout();
+        const redirectPath =
+          typeof window !== 'undefined' ? window.location.pathname : `/games/${slug}`;
+        router.push(`/login?redirect=${encodeURIComponent(redirectPath)}&reason=like_auth`);
+        return;
+      }
+
       const data = await res.json();
       if (data.success && typeof data.likes === 'number') {
         setLikes(data.likes);

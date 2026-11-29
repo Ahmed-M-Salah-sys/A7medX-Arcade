@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getGameBySlug, getGames, getProfile } from '@/lib/db';
+import { getGameBySlug, getGames, getProfile, sanitizePublicGame } from '@/lib/db';
 import { ScreenshotsGallery } from '@/components/ScreenshotsGallery';
 import { SystemSpecs } from '@/components/SystemSpecs';
 import { LikeButton } from '@/components/LikeButton';
@@ -34,7 +34,8 @@ export default async function GameDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const game = await getGameBySlug(slug);
+  const rawGame = await getGameBySlug(slug);
+  const game = rawGame ? sanitizePublicGame(rawGame) : null;
   const profile = await getProfile().catch(() => null);
   const developerName = profile?.displayName || profile?.name || 'Ahmed Mohamed Salah';
 

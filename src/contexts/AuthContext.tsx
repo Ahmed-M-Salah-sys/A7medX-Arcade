@@ -37,6 +37,18 @@ interface AuthContextValue extends AuthState {
 // ─── Context ───────────────────────────────────────────────────────────────
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function isTokenExpired(rawToken: string): boolean {
+  try {
+    const b64 = rawToken.split('.')[0];
+    if (!b64) return true;
+    const json = atob(b64.replace(/-/g, '+').replace(/_/g, '/'));
+    const payload = JSON.parse(json) as { exp?: number };
+    return typeof payload.exp === 'number' && Date.now() > payload.exp;
+  } catch {
+    return true;
+  }
+}
+
 // ─── Provider ──────────────────────────────────────────────────────────────
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -48,14 +60,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       const storedToken = localStorage.getItem(TOKEN_KEY);
-      if (stored) {
-        const parsed: AuthUser = JSON.parse(stored);
-        parsed.displayName = parsed.name || parsed.displayName || parsed.email;
-        parsed.name = parsed.name || parsed.displayName;
-        setUser(parsed);
-      }
-      if (storedToken) {
-        setToken(storedToken);
+      if (storedToken && isTokenExpired(storedToken)) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(TOKEN_KEY);
+      } else {
+        if (stored) {
+          const parsed: AuthUser = JSON.parse(stored);
+          parsed.displayName = parsed.name || parsed.displayName || parsed.email;
+          parsed.name = parsed.name || parsed.displayName;
+          setUser(parsed);
+        }
+        if (storedToken) {
+          setToken(storedToken);
+        }
       }
     } catch {
       localStorage.removeItem(STORAGE_KEY);

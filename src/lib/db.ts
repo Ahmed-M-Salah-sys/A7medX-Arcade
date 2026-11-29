@@ -68,6 +68,14 @@ function docToGame(doc: any): Game {
   };
 }
 
+/** Mask raw external archive URL on public responses so downloads must go through the authenticated API proxy. */
+export function sanitizePublicGame(game: Game): Game {
+  return {
+    ...game,
+    downloadUrl: game.downloadUrl ? `/api/games/download?slug=${encodeURIComponent(game.slug)}` : '',
+  };
+}
+
 // ─── Default profile data ─────────────────────────────────────────────────────
 
 const DEFAULT_PROFILE: Profile = {

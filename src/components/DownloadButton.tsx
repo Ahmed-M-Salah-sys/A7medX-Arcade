@@ -21,7 +21,7 @@ export function DownloadButton({
   downloadSize,
   initialDownloads,
 }: DownloadButtonProps) {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, token, hydrated, logout } = useAuth();
   const router = useRouter();
 
   const [downloads, setDownloads] = useState(initialDownloads);
@@ -34,12 +34,26 @@ export function DownloadButton({
   }, [initialDownloads]);
 
   const handleDownload = async () => {
+    if (!hydrated) return;
+
+    const hasSessionCookie =
+      typeof document !== 'undefined' && document.cookie.includes('arcade_session=');
+
     // ── Mandatory Authentication Check ──────────────────────────────────────
-    if (!isLoggedIn) {
+    if (!isLoggedIn || (!hasSessionCookie && !token)) {
+      if (isLoggedIn && !hasSessionCookie && !token) {
+        logout();
+      }
       const redirectPath =
         typeof window !== 'undefined' ? window.location.pathname : `/games/${slug}`;
       router.push(`/login?redirect=${encodeURIComponent(redirectPath)}&reason=download_auth`);
       return;
+    }
+
+    // Ensure session cookie exists for same-origin archive stream request
+    if (!hasSessionCookie && token && typeof document !== 'undefined') {
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `arcade_session=${encodeURIComponent(token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax${secureFlag}`;
     }
 
     // ── Prevent Double-Clicks & Rapid Multiple Triggers ─────────────────────

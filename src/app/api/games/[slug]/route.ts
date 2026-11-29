@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGameBySlug, updateGame, deleteGame } from '@/lib/db';
+import { getGameBySlug, updateGame, deleteGame, sanitizePublicGame } from '@/lib/db';
 import { saveUploadedFile } from '@/lib/upload';
 import { extractErrorMessage } from '@/lib/cloudinary';
-import { requireAdmin } from '@/lib/auth';
+import { getSessionUser, requireAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -22,8 +22,11 @@ export async function GET(
       );
     }
 
+    const sessionUser = getSessionUser(request);
+    const responseGame = sessionUser?.role === 'admin' ? game : sanitizePublicGame(game);
+
     return NextResponse.json(
-      { success: true, game },
+      { success: true, game: responseGame },
       {
         headers: {
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',

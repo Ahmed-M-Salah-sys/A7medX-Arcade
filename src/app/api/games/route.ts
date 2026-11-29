@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGames, createGame } from '@/lib/db';
+import { getGames, createGame, sanitizePublicGame } from '@/lib/db';
 import { saveUploadedFile } from '@/lib/upload';
 import { extractErrorMessage } from '@/lib/cloudinary';
-import { requireAdmin } from '@/lib/auth';
+import { getSessionUser, requireAdmin } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -43,6 +43,11 @@ export async function GET(request: NextRequest) {
       games.sort((a, b) => b.downloads - a.downloads);
     } else if (sort === 'alphabetical') {
       games.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    const sessionUser = getSessionUser(request);
+    if (sessionUser?.role !== 'admin') {
+      games = games.map(sanitizePublicGame);
     }
 
     return NextResponse.json(

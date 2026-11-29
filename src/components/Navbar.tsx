@@ -76,7 +76,7 @@ export function Navbar() {
 
   // Live search debounced fetch
   useEffect(() => {
-    if (!searchQuery.trim() || !isLoggedIn) {
+    if (!searchQuery.trim()) {
       setSearchResults([]);
       setIsSearching(false);
       return;
@@ -99,14 +99,10 @@ export function Navbar() {
     }, 250);
 
     return () => clearTimeout(timer);
-  }, [searchQuery, isLoggedIn]);
+  }, [searchQuery]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isLoggedIn) {
-      router.push('/login?reason=auth_required');
-      return;
-    }
     if (searchQuery.trim()) {
       setIsSearchOpen(false);
       router.push(`/?search=${encodeURIComponent(searchQuery.trim())}`);
@@ -155,12 +151,7 @@ export function Navbar() {
                   placeholder="Search games, genres..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  onFocus={(e) => {
-                    if (!isLoggedIn) {
-                      e.currentTarget.blur();
-                      router.push('/login?reason=auth_required');
-                      return;
-                    }
+                  onFocus={() => {
                     if (searchResults.length > 0) setIsSearchOpen(true);
                   }}
                   className="w-full pl-10 pr-10 py-2 sm:py-2.5 text-sm rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 dark:focus:ring-cyan-500/30 focus:border-purple-500 dark:focus:border-cyan-500 transition-all"
@@ -223,12 +214,6 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={(e) => {
-                      if (!isLoggedIn && link.href !== '/') {
-                        e.preventDefault();
-                        router.push(`/login?redirect=${encodeURIComponent(link.href)}&reason=auth_required`);
-                      }
-                    }}
                     className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
                       isActive
                         ? 'bg-purple-600/10 dark:bg-cyan-500/10 text-purple-600 dark:text-cyan-400 shadow-sm'
@@ -339,14 +324,6 @@ export function Navbar() {
               placeholder="Search games..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={(e) => {
-                if (!isLoggedIn) {
-                  e.currentTarget.blur();
-                  setMobileMenuOpen(false);
-                  router.push('/login?reason=auth_required');
-                  return;
-                }
-              }}
               className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 min-h-[44px]"
             />
           </form>
@@ -368,13 +345,7 @@ export function Navbar() {
 
             <Link
               href="/about"
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                if (!isLoggedIn) {
-                  e.preventDefault();
-                  router.push('/login?redirect=%2Fabout&reason=auth_required');
-                }
-              }}
+              onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] transition-colors ${
                 pathname === '/about'
                   ? 'bg-purple-600/10 dark:bg-cyan-500/10 text-purple-600 dark:text-cyan-400'

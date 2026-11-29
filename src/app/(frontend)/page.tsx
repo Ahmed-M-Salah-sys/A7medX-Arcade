@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getGames, getProfile } from '@/lib/db';
+import { getGames, getProfile, sanitizePublicGame } from '@/lib/db';
 import { GameGrid } from '@/components/GameGrid';
 import { AdminHeroButton } from '@/components/AdminHeroButton';
 import { MeetDeveloperButton } from '@/components/MeetDeveloperButton';
@@ -10,7 +10,8 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function HomePage() {
-  const games = await getGames();
+  const rawGames = await getGames();
+  const games = rawGames.map(sanitizePublicGame);
   const profile = await getProfile().catch(() => null);
 
   const developerName = profile?.displayName || profile?.name || 'Ahmed Mohamed Salah';

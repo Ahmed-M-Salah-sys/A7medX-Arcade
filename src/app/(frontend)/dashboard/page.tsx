@@ -131,7 +131,7 @@ function DashboardContent() {
     setLoading(true);
     try {
       const [gamesRes, profileRes] = await Promise.all([
-        fetch('/api/games', { cache: 'no-store' }),
+        fetch('/api/games', { cache: 'no-store', headers: authHeaders() }),
         fetch('/api/profile', { cache: 'no-store' })
       ]);
 

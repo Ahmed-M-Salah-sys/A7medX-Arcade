@@ -72,7 +72,7 @@ function AuthContent({ forcedTab }: AuthContentProps) {
     if (reason === 'unauthorized') return;
 
     if (isAdmin) {
-      router.replace('/dashboard');
+      router.replace(redirectParam && redirectParam !== '/login' ? redirectParam : '/dashboard');
     } else if (isLoggedIn) {
       router.replace(redirectParam && redirectParam !== '/login' && redirectParam !== '/dashboard' ? redirectParam : '/');
     }
@@ -290,11 +290,15 @@ function AuthContent({ forcedTab }: AuthContentProps) {
             </div>
           )}
 
-          {/* Alert: Storefront Auth Required */}
-          {reason === 'auth_required' && (
+          {/* Alert: General / Like Auth Required */}
+          {(reason === 'auth_required' || reason === 'like_auth') && (
             <div className="flex items-start gap-3 p-3.5 mb-5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs sm:text-sm animate-in fade-in">
               <Lock className="w-4 h-4 mt-0.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
-              <span>Sign-In Required: Guest access is disabled. Please sign in or create an account to access the platform storefront and games.</span>
+              <span>
+                {reason === 'like_auth'
+                  ? 'Sign In Required: Please sign in or create an account to like games.'
+                  : 'Sign In Required: Please sign in or create an account to continue.'}
+              </span>
             </div>
           )}
 
@@ -302,7 +306,7 @@ function AuthContent({ forcedTab }: AuthContentProps) {
           {reason === 'download_auth' && (
             <div className="flex items-start gap-3 p-3.5 mb-5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm animate-in fade-in">
               <Lock className="w-4 h-4 mt-0.5 shrink-0 text-cyan-500 dark:text-cyan-400" />
-              <span>Mandatory Login: You must be logged in with a registered account to download game archives.</span>
+              <span>Sign In Required: Please sign in or create a free account to download game archives.</span>
             </div>
           )}
 
