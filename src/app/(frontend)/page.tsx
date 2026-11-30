@@ -1,9 +1,8 @@
-import Link from 'next/link';
 import { getGames, getProfile, sanitizePublicGame } from '@/lib/db';
 import { GameGrid } from '@/components/GameGrid';
 import { AdminHeroButton } from '@/components/AdminHeroButton';
 import { MeetDeveloperButton } from '@/components/MeetDeveloperButton';
-import { Gamepad2, Sparkles, Shield, ArrowRight, User } from 'lucide-react';
+import { Gamepad2 } from 'lucide-react';
 
 // Force dynamic rendering to ensure updates reflect instantly without caching
 export const dynamic = 'force-dynamic';
@@ -26,12 +25,6 @@ export default async function HomePage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-purple-600/15 via-cyan-500/15 to-pink-500/10 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto relative z-10 text-center space-y-6">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-500/30 dark:border-cyan-500/30 bg-purple-500/10 dark:bg-cyan-500/10 text-purple-700 dark:text-cyan-300 text-xs sm:text-sm font-semibold shadow-glow-cyan backdrop-blur-md animate-fadeIn">
-            <Sparkles className="w-4 h-4 text-cyan-400 animate-spin" style={{ animationDuration: '6s' }} />
-            <span>Next-Gen Indie Game Publishing Platform</span>
-          </div>
-
           {/* Heading */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.1]">
             Play, Discover &amp; Download{' '}

@@ -105,14 +105,10 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar with dynamic developer name */}
-        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
           <p className="text-center sm:text-left font-medium leading-relaxed">
             Designed &amp; Developed by {developerName} (Web &amp; Game Developer). All rights reserved &copy; 2026 A7med Arcade.
           </p>
-          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Storefront Online</span>
-          </div>
         </div>
       </div>
     </footer>
