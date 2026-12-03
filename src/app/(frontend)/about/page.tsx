@@ -15,7 +15,7 @@ import {
   Globe,
   Terminal,
 } from 'lucide-react';
-import { GithubIcon, FacebookIcon, InstagramIcon } from '@/components/SocialIcons';
+import { FacebookIcon, InstagramIcon } from '@/components/SocialIcons';
 import { AdminOnly } from '@/components/AdminOnly';
 
 export const dynamic = 'force-dynamic';
@@ -87,7 +87,7 @@ export default async function AboutMePage() {
                 </a>
               </div>
 
-              {/* Social Link Badges (Facebook, Instagram, GitHub) */}
+              {/* Social Link Badges (Facebook, Instagram) */}
               <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
                 <a
                   href={profile.socialLinks?.facebook || 'https://www.facebook.com/share/1CnRYrQGET/'}
@@ -108,18 +108,6 @@ export default async function AboutMePage() {
                   <InstagramIcon className="w-4 h-4 text-pink-500" />
                   <span>Instagram</span>
                 </a>
-
-                {profile.socialLinks?.github && (
-                  <a
-                    href={profile.socialLinks.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-cyan-50 dark:hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-400/60 dark:hover:border-cyan-400/60 transition-all duration-200 shadow-sm"
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                    <span>GitHub</span>
-                  </a>
-                )}
 
                 {/* Edit Profile button only rendered for authenticated Admin */}
                 <AdminOnly>
