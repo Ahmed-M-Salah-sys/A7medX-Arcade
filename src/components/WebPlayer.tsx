@@ -57,7 +57,7 @@ export function WebPlayer({ webPlayUrl, title }: WebPlayerProps) {
             {isPlaying && (
               <button
                 onClick={handleReload}
-                className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                className="p-1.5 rounded-lg border border-transparent hover:bg-white/10 hover:border-white/15 text-slate-300 hover:text-cyan-300 transition-all duration-200"
                 title="Restart Game Frame"
               >
                 <RotateCw className="w-4 h-4" />
@@ -66,7 +66,7 @@ export function WebPlayer({ webPlayUrl, title }: WebPlayerProps) {
 
             <button
               onClick={handleToggleFullscreen}
-              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+              className="p-1.5 rounded-lg border border-transparent hover:bg-white/10 hover:border-white/15 text-slate-300 hover:text-cyan-300 transition-all duration-200"
               title="Fullscreen Mode"
             >
               <Maximize className="w-4 h-4" />
@@ -76,7 +76,7 @@ export function WebPlayer({ webPlayUrl, title }: WebPlayerProps) {
               href={webPlayUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-cyan-400 transition-colors"
+              className="p-1.5 rounded-lg border border-transparent hover:bg-white/10 hover:border-white/15 text-slate-300 hover:text-cyan-300 transition-all duration-200"
               title="Open in new window"
             >
               <ExternalLink className="w-4 h-4" />

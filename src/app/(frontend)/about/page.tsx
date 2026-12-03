@@ -80,7 +80,7 @@ export default async function AboutMePage() {
                 <span>•</span>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-1.5 hover:text-cyan-400 transition-colors"
+                  className="flex items-center gap-1.5 hover:text-purple-600 dark:hover:text-cyan-400 hover:underline transition-colors duration-200"
                 >
                   <Mail className="w-4 h-4 text-cyan-400" />
                   <span>{profile.email}</span>
@@ -93,7 +93,7 @@ export default async function AboutMePage() {
                   href={profile.socialLinks?.facebook || 'https://www.facebook.com/share/1CnRYrQGET/'}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-blue-500 hover:border-blue-500/50 transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400/60 dark:hover:border-blue-400/60 transition-all duration-200 shadow-sm"
                 >
                   <FacebookIcon className="w-4 h-4 text-blue-500" />
                   <span>Facebook</span>
@@ -103,7 +103,7 @@ export default async function AboutMePage() {
                   href={profile.socialLinks?.instagram || 'https://www.instagram.com/ahmed.m.salah10?xtok=ejNlN2hmcW9oY2p4'}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-pink-500 hover:border-pink-500/50 transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-pink-500/15 hover:text-pink-600 dark:hover:text-pink-400 hover:border-pink-400/60 dark:hover:border-pink-400/60 transition-all duration-200 shadow-sm"
                 >
                   <InstagramIcon className="w-4 h-4 text-pink-500" />
                   <span>Instagram</span>
@@ -114,7 +114,7 @@ export default async function AboutMePage() {
                     href={profile.socialLinks.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 transition-all shadow-sm"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-cyan-50 dark:hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-400/60 dark:hover:border-cyan-400/60 transition-all duration-200 shadow-sm"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>GitHub</span>
@@ -125,7 +125,7 @@ export default async function AboutMePage() {
                 <AdminOnly>
                   <Link
                     href="/dashboard#profile"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all md:ml-auto"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/50 hover:text-slate-900 dark:hover:text-white transition-all duration-200 md:ml-auto"
                     title="Update profile details in Admin Dashboard"
                   >
                     <Edit className="w-3.5 h-3.5" />
@@ -256,7 +256,7 @@ export default async function AboutMePage() {
             <AdminOnly>
               <Link
                 href="/dashboard"
-                className="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-md transition-all flex items-center justify-center"
+                className="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 hover:border-white/30 text-white font-semibold text-sm backdrop-blur-md transition-all duration-200 flex items-center justify-center"
               >
                 <span>Admin Dashboard</span>
               </Link>

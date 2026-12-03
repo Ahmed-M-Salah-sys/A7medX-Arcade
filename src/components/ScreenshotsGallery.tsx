@@ -103,10 +103,10 @@ export function ScreenshotsGallery({ coverImage, screenshots, title }: Screensho
           <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
             <button
               onClick={() => setViewMode('carousel')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium text-xs transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium text-xs transition-all duration-200 ${
                 viewMode === 'carousel'
                   ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Carousel / Feature View"
             >
@@ -115,10 +115,10 @@ export function ScreenshotsGallery({ coverImage, screenshots, title }: Screensho
             </button>
             <button
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium text-xs transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-medium text-xs transition-all duration-200 ${
                 viewMode === 'grid'
                   ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Grid View"
             >

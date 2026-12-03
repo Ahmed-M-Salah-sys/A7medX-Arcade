@@ -67,7 +67,7 @@ export function SystemSpecs({ minimum, recommended, downloadSize }: SystemSpecsP
               return (
                 <tr
                   key={index}
-                  className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${isArchiveRow ? 'bg-purple-500/5 dark:bg-cyan-500/5 font-semibold' : ''
+                  className={`hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors duration-200 ${isArchiveRow ? 'bg-purple-500/5 dark:bg-cyan-500/5 font-semibold' : ''
                     }`}
                 >
                   <td className="py-3.5 px-6 font-medium text-slate-700 dark:text-slate-300 flex items-center gap-2.5">

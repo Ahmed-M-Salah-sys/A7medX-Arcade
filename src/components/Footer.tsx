@@ -86,7 +86,7 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label="Facebook"
                 title={`Follow ${developerName} on Facebook`}
-                className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:border-blue-500/50 hover:bg-blue-500/10 dark:hover:bg-blue-500/10 transition-all shadow-sm"
+                className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 dark:hover:border-blue-400/60 hover:bg-blue-50 dark:hover:bg-blue-500/15 transition-all duration-200 shadow-sm"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
@@ -96,7 +96,7 @@ export function Footer() {
                 rel="noreferrer"
                 aria-label="Instagram"
                 title={`Follow ${developerName} on Instagram`}
-                className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-pink-500 hover:border-pink-500/50 hover:bg-pink-500/10 dark:hover:bg-pink-500/10 transition-all shadow-sm"
+                className="w-10 h-10 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:text-pink-600 dark:hover:text-pink-400 hover:border-pink-400 dark:hover:border-pink-400/60 hover:bg-pink-50 dark:hover:bg-pink-500/15 transition-all duration-200 shadow-sm"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>

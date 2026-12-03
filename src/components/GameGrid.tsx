@@ -119,10 +119,10 @@ export function GameGrid({ initialGames }: GameGridProps) {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`min-h-[40px] px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-2 active:scale-95 ${
+                className={`min-h-[40px] px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap flex items-center gap-2 active:scale-95 ${
                   isSelected
-                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25'
-                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 border-purple-500/40 text-white shadow-md shadow-purple-500/25'
+                    : 'bg-slate-100 dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/50 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>{cat}</span>
@@ -150,7 +150,7 @@ export function GameGrid({ initialGames }: GameGridProps) {
               placeholder="Filter current view..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-56 pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:focus:ring-cyan-500/50 min-h-[40px]"
+              className="w-full sm:w-56 pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-200/60 dark:hover:bg-slate-800 hover:border-purple-400/50 dark:hover:border-cyan-400/50 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 dark:focus:ring-cyan-500/50 min-h-[40px] transition-all duration-200"
             />
           </div>
 
@@ -161,7 +161,7 @@ export function GameGrid({ initialGames }: GameGridProps) {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               aria-label="Sort games"
-              className="w-full sm:w-auto px-3.5 py-2.5 text-xs sm:text-sm rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/50 min-h-[40px] cursor-pointer"
+              className="w-full sm:w-auto px-3.5 py-2.5 text-xs sm:text-sm rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:bg-slate-200/60 dark:hover:bg-slate-800 hover:border-purple-400/50 dark:hover:border-cyan-400/50 text-slate-900 dark:text-slate-100 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/50 min-h-[40px] cursor-pointer transition-all duration-200"
             >
               <option value="newest">Newest Releases</option>
               <option value="popular">Most Viewed</option>

@@ -154,7 +154,7 @@ export function Navbar() {
                   onFocus={() => {
                     if (searchResults.length > 0) setIsSearchOpen(true);
                   }}
-                  className="w-full pl-10 pr-10 py-2 sm:py-2.5 text-sm rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 dark:focus:ring-cyan-500/30 focus:border-purple-500 dark:focus:border-cyan-500 transition-all"
+                  className="w-full pl-10 pr-10 py-2 sm:py-2.5 text-sm rounded-xl bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 dark:focus:ring-cyan-500/30 focus:border-purple-500 dark:focus:border-cyan-500 transition-all duration-200"
                 />
                 {isSearching && (
                   <div className="absolute right-3.5 w-4 h-4 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
@@ -171,7 +171,7 @@ export function Navbar() {
                       key={game.id}
                       href={`/games/${game.slug}`}
                       onClick={() => setIsSearchOpen(false)}
-                      className="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group"
+                      className="flex items-center gap-3 p-2 rounded-xl border border-transparent hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200/80 dark:hover:border-cyan-400/30 transition-all duration-200 group"
                     >
                       <div className="w-12 h-12 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0">
                         {game.coverImage ? (
@@ -214,10 +214,10 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                    className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all duration-200 ${
                       isActive
-                        ? 'bg-purple-600/10 dark:bg-cyan-500/10 text-purple-600 dark:text-cyan-400 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+                        ? 'bg-purple-600/10 dark:bg-cyan-500/15 border-purple-500/20 dark:border-cyan-400/30 text-purple-600 dark:text-cyan-300 hover:bg-purple-600/15 dark:hover:bg-cyan-500/20 shadow-sm'
+                        : 'border-transparent text-slate-600 dark:text-slate-300 hover:text-purple-700 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -231,10 +231,10 @@ export function Navbar() {
             {isAdmin && (
               <Link
                 href="/dashboard"
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-300 shadow-sm ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all duration-200 shadow-sm ${
                   pathname === '/dashboard'
-                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-purple-500/30'
-                    : 'bg-slate-900 text-white dark:bg-slate-800 dark:text-slate-100 hover:bg-gradient-to-r hover:from-purple-600 hover:to-cyan-600 dark:hover:bg-slate-700'
+                    ? 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-500/40 text-white shadow-purple-500/30 hover:from-purple-500 hover:to-indigo-500'
+                    : 'bg-slate-900 text-white border-slate-800 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 hover:bg-gradient-to-r hover:from-purple-600 hover:to-cyan-600 hover:border-cyan-400/50 hover:shadow-md'
                 }`}
               >
                 <LayoutDashboard className="w-4 h-4 text-cyan-400" />
@@ -271,7 +271,7 @@ export function Navbar() {
 
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-red-500/10 hover:text-red-500 transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border border-transparent text-slate-600 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-500/30 transition-all duration-200 cursor-pointer"
                   aria-label="Logout"
                 >
                   <LogOut className="w-4 h-4" />
@@ -282,7 +282,7 @@ export function Navbar() {
               // Logged Out State — Prominent Sign In / Register CTA
               <Link
                 href="/login"
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-md shadow-purple-500/20 hover:scale-105 active:scale-95 transition-all"
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 transition-all duration-200"
               >
                 <LogIn className="w-4 h-4 text-cyan-200" />
                 <span>Sign In / Register</span>
@@ -299,7 +299,7 @@ export function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/50 hover:text-slate-900 dark:hover:text-cyan-300 transition-all duration-200 focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -324,7 +324,7 @@ export function Navbar() {
               placeholder="Search games..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 min-h-[44px]"
+              className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 min-h-[44px] transition-all duration-200"
             />
           </form>
 
@@ -333,10 +333,10 @@ export function Navbar() {
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] transition-colors ${
+              className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] border transition-all duration-200 ${
                 pathname === '/'
-                  ? 'bg-purple-600/10 dark:bg-cyan-500/10 text-purple-600 dark:text-cyan-400'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                  ? 'bg-purple-600/10 dark:bg-cyan-500/15 border-purple-500/20 dark:border-cyan-400/30 text-purple-600 dark:text-cyan-300'
+                  : 'border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-purple-700 dark:hover:text-cyan-300'
               }`}
             >
               <Home className="w-5 h-5 shrink-0" />
@@ -346,10 +346,10 @@ export function Navbar() {
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] transition-colors ${
+              className={`flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] border transition-all duration-200 ${
                 pathname === '/about'
-                  ? 'bg-purple-600/10 dark:bg-cyan-500/10 text-purple-600 dark:text-cyan-400'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                  ? 'bg-purple-600/10 dark:bg-cyan-500/15 border-purple-500/20 dark:border-cyan-400/30 text-purple-600 dark:text-cyan-300'
+                  : 'border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-purple-700 dark:hover:text-cyan-300'
               }`}
             >
               <User className="w-5 h-5 shrink-0" />
@@ -361,10 +361,10 @@ export function Navbar() {
               <Link
                 href="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] transition-colors ${
+                className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-semibold min-h-[44px] border transition-all duration-200 ${
                   pathname === '/dashboard'
-                    ? 'bg-purple-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100'
+                    ? 'bg-purple-600 border-purple-500 text-white'
+                    : 'bg-slate-100 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/40'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -405,7 +405,7 @@ export function Navbar() {
                       handleLogout();
                       setMobileMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold text-red-500 hover:bg-red-500/10 transition-colors min-h-[44px]"
+                    className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 transition-all duration-200 min-h-[44px]"
                   >
                     <LogOut className="w-5 h-5 shrink-0" />
                     <span>Logout</span>
@@ -415,7 +415,7 @@ export function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white shadow-lg shadow-purple-500/25 min-h-[44px]"
+                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white shadow-lg shadow-purple-500/25 hover:shadow-cyan-500/30 transition-all duration-200 min-h-[44px]"
                 >
                   <LogIn className="w-5 h-5 shrink-0 text-cyan-200" />
                   <span>Sign In / Register</span>

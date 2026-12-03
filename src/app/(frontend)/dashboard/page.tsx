@@ -632,7 +632,7 @@ function DashboardContent() {
               <button
                 onClick={fetchData}
                 disabled={loading}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-colors"
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/50 hover:text-purple-600 dark:hover:text-cyan-300 transition-all duration-200"
                 title="Refresh dashboard data"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-cyan-400' : ''}`} />
@@ -640,7 +640,7 @@ function DashboardContent() {
 
               <button
                 onClick={() => setActiveTab('upload')}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-purple-500/20"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/35 transition-all duration-200"
               >
                 <Plus className="w-4 h-4" />
                 <span>Upload New Game</span>
@@ -676,9 +676,9 @@ function DashboardContent() {
         <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
           <button
             onClick={() => setActiveTab('games')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${activeTab === 'games'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap ${activeTab === 'games'
+              ? 'bg-purple-600 border-purple-500 text-white shadow-md shadow-purple-500/25'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15'
               }`}
           >
             <Layers className="w-4 h-4" />
@@ -687,9 +687,9 @@ function DashboardContent() {
 
           <button
             onClick={() => setActiveTab('upload')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${activeTab === 'upload'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap ${activeTab === 'upload'
+              ? 'bg-purple-600 border-purple-500 text-white shadow-md shadow-purple-500/25'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15'
               }`}
           >
             <UploadCloud className="w-4 h-4" />
@@ -698,9 +698,9 @@ function DashboardContent() {
 
           <button
             onClick={() => setActiveTab('profile')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${activeTab === 'profile'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap ${activeTab === 'profile'
+              ? 'bg-purple-600 border-purple-500 text-white shadow-md shadow-purple-500/25'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15'
               }`}
           >
             <User className="w-4 h-4" />
@@ -709,9 +709,9 @@ function DashboardContent() {
 
           <button
             onClick={() => setActiveTab('skills')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${activeTab === 'skills'
-              ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all duration-200 whitespace-nowrap ${activeTab === 'skills'
+              ? 'bg-purple-600 border-purple-500 text-white shadow-md shadow-purple-500/25'
+              : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15'
               }`}
           >
             <Cpu className="w-4 h-4" />
@@ -795,7 +795,7 @@ function DashboardContent() {
                       </div>
                       <Link
                         href={`/games/${mostPopularGame.slug}`}
-                        className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-cyan-400 transition-colors"
+                        className="p-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-purple-400/50 dark:hover:border-cyan-400/50 hover:text-purple-600 dark:hover:text-cyan-300 transition-all duration-200"
                         title="View game page"
                       >
                         <ExternalLink className="w-4 h-4" />
@@ -823,7 +823,7 @@ function DashboardContent() {
                         {games.map((game) => (
                           <tr
                             key={game.id}
-                            className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                            className="hover:bg-slate-100/70 dark:hover:bg-white/5 transition-colors duration-200"
                           >
                             <td className="py-4 px-6">
                               <div className="flex items-center gap-3">
@@ -904,7 +904,7 @@ function DashboardContent() {
                               <div className="flex items-center justify-end gap-2">
                                 <Link
                                   href={`/games/${game.slug}`}
-                                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors"
+                                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-transparent hover:bg-slate-200 dark:hover:bg-white/15 hover:border-slate-300 dark:hover:border-white/20 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all duration-200"
                                   title="View live page"
                                 >
                                   <ExternalLink className="w-4 h-4" />
@@ -912,7 +912,7 @@ function DashboardContent() {
 
                                 <button
                                   onClick={() => handleOpenEdit(game)}
-                                  className="p-2 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-cyan-400 transition-colors"
+                                  className="p-2 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 dark:hover:bg-cyan-500/20 border border-transparent hover:border-purple-400/40 dark:hover:border-cyan-400/40 text-purple-600 dark:text-cyan-400 transition-all duration-200"
                                   title="Edit Game"
                                 >
                                   <Edit className="w-4 h-4" />
@@ -920,7 +920,7 @@ function DashboardContent() {
 
                                 <button
                                   onClick={() => handleDeleteGame(game.slug, game.title)}
-                                  className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 transition-colors"
+                                  className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-transparent hover:border-red-400/40 text-red-600 dark:text-red-400 transition-all duration-200"
                                   title="Delete Game"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -1018,21 +1018,21 @@ function DashboardContent() {
                       <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
                         <Link
                           href={`/games/${game.slug}`}
-                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200"
+                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent hover:bg-slate-200 dark:hover:bg-white/15 hover:border-slate-300 dark:hover:border-white/20 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-all duration-200"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>View</span>
                         </Link>
                         <button
                           onClick={() => handleOpenEdit(game)}
-                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-cyan-400 text-xs font-semibold hover:bg-purple-500/20"
+                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 dark:hover:bg-cyan-500/20 border border-transparent hover:border-purple-400/40 dark:hover:border-cyan-400/40 text-purple-600 dark:text-cyan-400 text-xs font-semibold transition-all duration-200"
                         >
                           <Edit className="w-3.5 h-3.5" />
                           <span>Edit</span>
                         </button>
                         <button
                           onClick={() => handleDeleteGame(game.slug, game.title)}
-                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-500/10 text-red-500 text-xs font-semibold hover:bg-red-500/20"
+                          className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-transparent hover:border-red-400/40 text-red-600 dark:text-red-400 text-xs font-semibold transition-all duration-200"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>
@@ -1090,7 +1090,7 @@ function DashboardContent() {
                         required
                         accept="image/*"
                         onChange={handleCoverChange}
-                        className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer"
+                        className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:transition-colors transition-colors duration-200 cursor-pointer"
                       />
                       <p className="text-[11px] text-slate-500">
                         {coverFile ? `${coverFile.name} (${formatSize(coverFile.size)})` : 'Choose PNG, JPG, or WEBP cover artwork.'}
@@ -1117,7 +1117,7 @@ function DashboardContent() {
                     accept="image/*"
                     multiple
                     onChange={handleScreenshotsChange}
-                    className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer"
+                    className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:transition-colors transition-colors duration-200 cursor-pointer"
                   />
 
                   {screenshotPreviews.length > 0 && (
@@ -1408,7 +1408,7 @@ function DashboardContent() {
                     setScreenshotFiles([]);
                     setScreenshotPreviews([]);
                   }}
-                  className="px-5 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 text-center"
+                  className="px-5 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white transition-all duration-200 text-center"
                 >
                   Reset Form
                 </button>
@@ -1471,7 +1471,7 @@ function DashboardContent() {
                       id="avatarFileInput"
                       accept="image/*"
                       onChange={handleAvatarFileChange}
-                      className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer"
+                      className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:transition-colors transition-colors duration-200 cursor-pointer"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1719,7 +1719,7 @@ function DashboardContent() {
                     <button
                       type="button"
                       onClick={() => handleDeleteCategory(category.id, category.title)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-red-500 hover:bg-red-500/10 transition-colors self-start sm:self-end"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-transparent text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/15 hover:border-red-200 dark:hover:border-red-500/30 transition-all duration-200 self-start sm:self-end"
                       title="Delete category"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1743,7 +1743,7 @@ function DashboardContent() {
                           <button
                             type="button"
                             onClick={() => handleDeleteSkillTag(category.id, skill)}
-                            className="text-purple-400 hover:text-red-500 transition-colors p-0.5 rounded-full"
+                            className="text-purple-500 dark:text-purple-300 hover:bg-red-500/15 hover:text-red-500 transition-all duration-200 p-0.5 rounded-full"
                             title={`Remove ${skill}`}
                             aria-label={`Remove ${skill}`}
                           >
@@ -1836,7 +1836,7 @@ function DashboardContent() {
               </h3>
               <button
                 onClick={() => setIsEditModalOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors"
+                className="p-2 rounded-xl border border-transparent hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-200 dark:hover:border-white/15 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1964,7 +1964,7 @@ function DashboardContent() {
                   accept="image/*"
                   multiple
                   onChange={handleEditScreenshotsChange}
-                  className="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-700 cursor-pointer"
+                  className="w-full px-3 py-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 file:transition-colors transition-colors duration-200 cursor-pointer"
                 />
 
                 {/* Preview newly selected screenshots */}
@@ -2143,14 +2143,14 @@ function DashboardContent() {
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-center"
+                  className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-400 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white transition-all duration-200 text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmittingEdit}
-                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center justify-center gap-1.5"
+                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-md shadow-purple-500/20 hover:shadow-purple-500/35 transition-all duration-200 flex items-center justify-center gap-1.5"
                 >
                   {isSubmittingEdit && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Changes</span>

@@ -27,7 +27,7 @@ export function GameCard({ game }: GameCardProps) {
   return (
     <div
       onContextMenu={(e) => e.preventDefault()}
-      className="group relative flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:border-purple-500/50 dark:hover:border-cyan-500/50 shadow-sm hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-1 select-none"
+      className="group relative flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:bg-slate-50/70 dark:hover:bg-slate-800/90 hover:border-purple-500/60 dark:hover:border-cyan-400/60 shadow-sm hover:shadow-2xl hover:shadow-cyan-500/15 transition-all duration-200 hover:-translate-y-1 select-none"
     >
       {/* Thumbnail Area */}
       <Link
@@ -116,7 +116,7 @@ export function GameCard({ game }: GameCardProps) {
 
           <Link
             href={`/games/${game.slug}`}
-            className="font-semibold text-purple-600 dark:text-cyan-400 hover:underline flex items-center gap-1"
+            className="font-semibold text-purple-600 dark:text-cyan-400 hover:text-purple-700 dark:hover:text-cyan-300 hover:underline flex items-center gap-1 transition-colors duration-200"
           >
             <span>Details</span>
             <span>&rarr;</span>

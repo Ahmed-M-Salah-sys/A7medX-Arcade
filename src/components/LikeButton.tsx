@@ -75,10 +75,10 @@ export function LikeButton({ slug, initialLikes }: LikeButtonProps) {
       onClick={handleLike}
       disabled={hasLiked}
       aria-label="Like this game"
-      className={`group relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-sm font-semibold transition-all duration-300 ${
+      className={`group relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-sm font-semibold transition-all duration-200 ${
         hasLiked
           ? 'bg-pink-500/10 border-pink-500/40 text-pink-500 cursor-default shadow-glow-pink'
-          : 'bg-white/80 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-pink-500/50 hover:text-pink-500 hover:shadow-glow-pink'
+          : 'bg-white/80 dark:bg-slate-900/80 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:bg-pink-50 dark:hover:bg-pink-500/15 hover:border-pink-400 dark:hover:border-pink-400/60 hover:text-pink-600 dark:hover:text-pink-400 hover:shadow-glow-pink'
       }`}
       title={hasLiked ? 'You liked this game' : 'Like this game'}
     >

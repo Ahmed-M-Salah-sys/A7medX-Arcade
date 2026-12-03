@@ -122,7 +122,7 @@ export default function NotFound() {
               {/* Secondary Action Button */}
               <Link
                 href="/about"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-slate-700/80 bg-slate-900/60 hover:bg-slate-800 hover:border-slate-600 text-slate-300 hover:text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-slate-700/80 bg-slate-900/60 hover:bg-white/10 hover:border-cyan-400/50 text-slate-300 hover:text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all duration-200 group"
               >
                 <Compass className="w-4 h-4 text-purple-400 group-hover:rotate-45 transition-transform" />
                 <span>About Developer</span>

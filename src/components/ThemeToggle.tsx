@@ -24,14 +24,14 @@ export function ThemeToggle() {
     <button
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label="Toggle Dark/Light Mode"
-      className="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-purple-600 dark:hover:text-cyan-400 backdrop-blur-md transition-all duration-300 shadow-sm hover:shadow-glow-cyan"
+      className="group relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-purple-400/60 dark:hover:border-cyan-400/50 text-slate-700 dark:text-slate-300 hover:text-purple-600 dark:hover:text-cyan-300 backdrop-blur-md transition-all duration-200 shadow-sm hover:shadow-md dark:hover:shadow-glow-cyan"
       title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
     >
       <span className="sr-only">Toggle theme</span>
       {isDark ? (
-        <Sun className="w-5 h-5 transition-transform duration-300 rotate-0 hover:rotate-90 text-amber-400" />
+        <Sun className="w-5 h-5 transition-transform duration-300 rotate-0 group-hover:rotate-90 text-amber-400" />
       ) : (
-        <Moon className="w-5 h-5 transition-transform duration-300 rotate-0 hover:-rotate-12 text-purple-600" />
+        <Moon className="w-5 h-5 transition-transform duration-300 rotate-0 group-hover:-rotate-12 text-purple-600" />
       )}
     </button>
   );
